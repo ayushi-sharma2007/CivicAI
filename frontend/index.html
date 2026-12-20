@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicAI | Smart Civic Grievance System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>CivicAI</h2>
+        <nav>
+            <a href="index.html">Home</a>
+<a href="#complaint">Report Issue</a>
+<a href="track.html">Track Complaint</a>
+<a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Smarter Cities Start With Your Voice.</h1>
+            <p>Report civic issues in your language. Let AI route them to the right department.</p>
+            <button onclick="showComplaint()">Report a Complaint</button>
+        </section>
+
+        <section id="complaint">
+    <h2>Report a Civic Issue</h2>
+    <p>Help us make your city better.</p>
+
+    <form id="complaintForm">
+        <input type="text" id="citizenName" placeholder="Your Name" required>
+
+        <select id="language" required>
+            <option value="">Select Language</option>
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Marathi</option>
+        </select>
+
+        <textarea id="description"
+            placeholder="Describe your civic issue..."
+            required></textarea>
+
+<label for="issuePhoto">Upload Issue Photo (Optional)</label>
+<input type="file" id="issuePhoto" accept="image/*">
+        <input type="text" id="locality"
+            placeholder="Locality / Ward" required>
+
+        <input type="text" id="landmark"
+            placeholder="Nearby Landmark">
+
+        <input type="text" id="duration"
+            placeholder="Since when is this issue?">
+
+        <button type="submit">Triage Grievance</button>
+    </form>
+    <div id="result"></div>
+</section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint | CivicAI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>CivicAI</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="track.html">Track Complaint</a>
+        </nav>
+    </header>
+
+    <section id="complaint">
+        <h2>Track Your Complaint</h2>
+        <p>Enter your Ticket ID to check complaint status.</p>
+
+        <input type="text" id="ticketInput" placeholder="Enter Ticket ID">
+
+        <button onclick="trackComplaint()">Track Now</button>
+
+        <div id="trackingResult"></div>
+    </section>
+
+    <script src="track.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicAI | GIS Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="admin-page">
+
+<div class="gis-layout">
+
+    <aside class="gis-sidebar">
+        <h2>⚡ CivicAI</h2>
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <a href="#overview" class="active">▦ Overview</a>
+        <a href="#hotspotMap">⌖ GIS Monitoring</a>
+        <a href="#complaintChart">▤ Dashboard</a>
+        <a href="#complaintList">▣ Reports</a>
+        <a href="#liveMonitoring">◷ Live Monitoring</a>
+
+        <div class="sidebar-bottom">
+            <a href="index.html">＋ Report Issue</a>
+            <a href="track.html">⌕ Track Complaint</a>
+        </div>
+    </aside>
+
+    <main class="gis-main" id="overview">
+
+        <header class="gis-topbar">
+            <div>
+                <h2>Overview</h2>
+                <p>Smart City Grievance Management</p>
+            </div>
+
+            <div class="gis-search">
+                <input type="text" id="dashboardSearch"
+                       placeholder="Search complaints...">
+                <span>ADMIN</span>
+            </div>
+        </header>
+
+        <section class="gis-heading">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Monitor and manage civic complaints in real time.</p>
+            </div>
+            <span class="live-indicator">● LIVE MONITORING</span>
+        </section>
+
+        <section class="gis-stats">
+
+            <div class="gis-card">
+                <div class="gis-card-top">
+                    <span>Total Complaints</span>
+                    <span>▤</span>
+                </div>
+                <h2 id="totalCount">0</h2>
+                <p>All reported complaints</p>
+            </div>
+
+            <div class="gis-card">
+                <div class="gis-card-top">
+                    <span>Pending</span>
+                    <span>◷</span>
+                </div>
+                <h2 id="pendingCount">0</h2>
+                <p>Awaiting resolution</p>
+            </div>
+
+            <div class="gis-card">
+                <div class="gis-card-top">
+                    <span>Critical Issues</span>
+                    <span>⚠</span>
+                </div>
+                <h2 id="criticalCount">0</h2>
+                <p>High priority complaints</p>
+            </div>
+
+            <div class="gis-card">
+                <div class="gis-card-top">
+                    <span>Solved</span>
+                    <span>✓</span>
+                </div>
+                <h2 id="solvedCount">0</h2>
+                <p>Resolved complaints</p>
+            </div>
+
+        </section>
+
+        <section class="gis-middle">
+
+            <div class="gis-panel service-panel">
+                <div class="gis-panel-heading">
+                    <div>
+                        <h3>Service Level</h3>
+                        <p>Complaint resolution performance</p>
+                    </div>
+                    <span>LAST 7 DAYS</span>
+                </div>
+
+                <div class="service-content">
+                    <div class="service-circle">
+                        <div>
+                            <h2 id="serviceRate">0%</h2>
+                            <small>Resolved</small>
+                        </div>
+                    </div>
+
+                    <div class="service-info">
+                        <p>Resolution Target</p>
+                        <h2>75%</h2>
+                        <p id="serviceMessage">Based on submitted complaints</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gis-panel feedback-panel">
+                <div class="gis-panel-heading">
+                    <div>
+                        <h3>Complaint Summary</h3>
+                        <p>Current complaint status</p>
+                    </div>
+                </div>
+
+                <div class="summary-row">
+                    <span>In Progress</span>
+                    <strong id="progressCount">0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Pending</span>
+                    <strong id="summaryPending">0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Solved</span>
+                    <strong id="summarySolved">0</strong>
+                </div>
+            </div>
+
+        </section>
+
+       <section class="gis-panel" id="hotspotMap">
+
+    <div class="gis-panel-heading">
+        <div>
+            <h3>GIS Monitoring</h3>
+            <p>Interactive Civic Complaint Location Map</p>
+        </div>
+        <span>LIVE MAP</span>
+    </div>
+
+    <div id="map"></div>
+<div class="map-legend">
+    <span><i class="legend-dot critical"></i> P1 Critical</span>
+    <span><i class="legend-dot high"></i> P2 High</span>
+    <span><i class="legend-dot low"></i> P3 Low</span>
+</div>
+    <div id="hotspotList">
+        <p>Locality-wise complaint information will appear here.</p>
+    </div>
+
+</section> 
+
+        <section class="gis-panel chart-panel" id="complaintChart">
+            <div class="gis-panel-heading">
+                <div>
+                    <h3>Complaint Activity</h3>
+                    <p>Daily complaint submissions</p>
+                </div>
+                <span>RECENT ACTIVITY</span>
+            </div>
+
+            <div class="gis-chart">
+                <div id="chartContent">
+                    <p>Complaint activity will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="gis-panel category-panel">
+            <div class="gis-panel-heading">
+                <div>
+                    <h3>Complaints by Department</h3>
+                    <p>Category-wise complaint distribution</p>
+                </div>
+            </div>
+
+            <div id="departmentStats" class="gis-category-list"></div>
+        </section>
+
+        <section class="gis-panel recent-section" id="complaintList">
+            <div class="gis-panel-heading">
+                <div>
+                    <h3>Recent Complaints</h3>
+                    <p>Review and manage reported issues</p>
+                </div>
+                <span>ALL REPORTS</span>
+            </div>
+
+            <div id="liveMonitoring"></div>
+            <div id="complaintListContent"></div>
+        </section>
+
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
